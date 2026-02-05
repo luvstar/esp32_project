@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"name": "esp_bluetooth",
+			"path": "."
+		}
+	],
+	"settings": {}
+}

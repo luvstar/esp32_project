@@ -1,0 +1,56 @@
+#include <Arduino.h>
+#include <Adafruit_NeoPixel.h>
+
+// ==========================================
+// 👇 LED 테스트 설정
+// ==========================================
+#define LED_PIN     15    // 데이터 핀 (사용자 설정에 맞춤)
+#define NUM_LEDS    58    // LED 개수
+#define BRIGHTNESS  100   // 테스트용 밝기 (너무 밝으면 눈부시니 100 정도 권장)
+
+// 객체 생성
+Adafruit_NeoPixel strip(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
+
+void colorWipe(uint32_t color, int wait); // 함수 미리 선언
+
+void setup() {
+  Serial.begin(115200);
+  
+  strip.begin();           // 네오픽셀 초기화
+  strip.setBrightness(BRIGHTNESS);
+  strip.clear();           // 초기화 시 모든 불 끄기
+  strip.show();
+  
+  Serial.println("=== LED 하드웨어 테스트 시작 ===");
+}
+
+void loop() {
+  // 1. 빨간색 (Red)
+  Serial.println("Color: RED");
+  colorWipe(strip.Color(255, 0, 0), 30);
+  delay(500);
+
+  // 2. 초록색 (Green)
+  Serial.println("Color: GREEN");
+  colorWipe(strip.Color(0, 255, 0), 30);
+  delay(500);
+
+  // 3. 파란색 (Blue)
+  Serial.println("Color: BLUE");
+  colorWipe(strip.Color(0, 0, 255), 30);
+  delay(500);
+
+  // 4. 끄기 (Off)
+  Serial.println("Color: OFF");
+  colorWipe(strip.Color(0, 0, 0), 10);
+  delay(1000);
+}
+
+// 💡 한 칸씩 차례대로 색을 채우는 함수
+void colorWipe(uint32_t color, int wait) {
+  for(int i = 0; i < strip.numPixels(); i++) {
+    strip.setPixelColor(i, color);
+    strip.show();
+    delay(wait);
+  }
+}
